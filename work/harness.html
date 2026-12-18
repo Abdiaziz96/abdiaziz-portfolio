@@ -1,0 +1,146 @@
+﻿<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The build harness | Abdirahman Abdiaziz</title>
+  <meta name="description" content="Model routing, tool-level guardrails and packaged skills. The system I use to build the rest.">
+  <meta name="author" content="Abdirahman Abdiaziz">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Abdirahman Abdiaziz">
+  <meta property="og:title" content="The build harness | Abdirahman Abdiaziz">
+  <meta property="og:description" content="Model routing, tool-level guardrails and packaged skills. The system I use to build the rest.">
+  <meta property="og:url" content="https://abdiaziz96.github.io/abdiaziz-portfolio/work/harness.html">
+  <meta property="og:image" content="https://abdiaziz96.github.io/abdiaziz-portfolio/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The build harness | Abdirahman Abdiaziz">
+  <meta name="twitter:description" content="Model routing, tool-level guardrails and packaged skills. The system I use to build the rest.">
+  <meta name="twitter:image" content="https://abdiaziz96.github.io/abdiaziz-portfolio/assets/og.png">
+  <link rel="canonical" href="https://abdiaziz96.github.io/abdiaziz-portfolio/work/harness.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/Newsreader.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="Abdirahman Abdiaziz, home">
+        <span class="brand-mark" aria-hidden="true">AA</span>
+        <span>Abdirahman Abdiaziz</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><a href="../index.html#work" aria-current="page">Work</a><a href="../index.html#harness">Harness</a><a href="../index.html#experience">Experience</a><a href="../repositories.html">Repositories</a><a class="nav-cv" href="../assets/Abdirahman-Abdiaziz-CV-Newpage.pdf">CV</a></nav>
+    </div>
+  </header>
+  <main id="main">
+<article>
+  <header class="inner-header">
+    <div class="wrap">
+      <a class="back-link" href="../index.html#work">&larr; All work</a>
+      <p class="case-kicker">Case study / 03</p>
+      <h1 class="case-title">The build harness</h1>
+      <p class="case-deck">A local agent environment I use to build the rest of this work. It is a control system before it is an autonomy system.</p>
+      <dl class="case-spec">
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Stack</dt><dd>DeepSeek Harness, OpenRouter, MCP, Node.js, YAML</dd></div>
+        <div><dt>Status</dt><dd>Personal environment. One user.</dd></div>
+        <div><dt>Links</dt><dd>Live in my own work. No public repository.</dd></div>
+      </dl>
+    </div>
+  </header>
+  <div class="case-body">
+    <div class="wrap">
+      <p class="case-lead">I want the model to be able to do real work, and I want failure to be boring. That means choosing models per task, giving the agent real tools, and putting hard limits before dispatch rather than in the prompt.</p>
+      <div class="narrow">
+        <h2>The problem</h2>
+        <p>A chat window is one model with no access to the machine. A coding agent can read files, run shells and edit code. That power is also the risk: a confident model can delete a branch or rewrite history without meaning to.</p><p>I wanted a local environment where I controlled model selection, tools, permissions and the lessons that survive a session.</p>
+        <h2>What I built</h2>
+        <ul>
+          <li>Task-based routing across four OpenRouter models, including a long-context default, a coder model with 65,536 output tokens, a cheaper general model and a free fallback.</li>
+          <li>An MCP server over stdio for sequential reasoning, wired into the tool layer.</li>
+          <li>A command guard plugin written in JavaScript that blocks destructive shell and git commands at the tool layer before dispatch.</li>
+          <li>A YAML prompt patch layer that carries a working persona and design rules, with model and working-directory variables resolved at session boot.</li>
+          <li>Packaged skills for repeatable workflows, including an atomic commit workflow and a learn-then-upgrade pattern.</li>
+          <li>A separate verification habit: a deterministic preflight for outbound documents, plus independent reviewer agents for plans when the risk is high.</li>
+        </ul>
+      </div>
+      <ol class="pipeline" aria-label="How the work moves">
+        <li><b>Task</b>A request, a repository and a working directory.</li>
+        <li><b>Route</b>A model chosen for context, price and output size.</li>
+        <li><b>Act</b>The agent calls tools through a controlled layer.</li>
+        <li><b>Guard</b>Destructive calls are denied before dispatch.</li>
+      </ol>
+      <div class="narrow">
+        <h2>Decisions</h2>
+        <ul>
+          <li><b>The guard is in code, not in the prompt.</b> A rule the model can talk itself out of is not a rule.</li>
+          <li><b>A deny rule is accident prevention, not a security boundary.</b> The plugin says so in its own header. I treat it as one layer.</li>
+          <li><b>Model choice is part of the work.</b> The cheapest capable model for routine work, the coder for long files, the long-context model for large documents.</li>
+          <li><b>A lesson that only lives in a conversation is lost.</b> If it matters, it becomes a document or a packaged skill.</li>
+        </ul>
+        <h2>What is real, and what is not</h2>
+        <div class="truth-grid">
+          <div>
+            <h3>Built</h3>
+            <ul>
+          <li>A running local environment on my machine, with configured model routing, MCP tooling, a prompt patch layer and packaged skills.</li>
+          <li>A command guard I wrote and registered through the tool layer. It blocks destructive git, database and delete commands.</li>
+          <li>A professional habit of separating implementation from verification.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Not there yet</h3>
+            <ul>
+          <li>This is not a company product or a multi-user platform. It is one machine and one user.</li>
+          <li>The base agent runtime is DeepSeek Harness. I extend it with configuration, a plugin, prompts and skills; I did not write the base loop.</li>
+          <li>The guard covers shell tools and can be bypassed by encoding or alternate binaries. It prevents accidents.</li>
+          <li>The current MCP server is local, over stdio. It is not a remote service.</li>
+            </ul>
+          </div>
+        </div>
+        <h2>What I would do next</h2>
+        <p>Turn the guard and the reusable skills into a small open toolkit, add task-level evaluations and cost and latency telemetry, and make the environment reproducible from one setup script.</p>
+        <p class="note"><strong>Status:</strong> personal setup. One machine, one user. Not an enterprise deployment.</p>
+        <nav class="next-work" aria-label="More work">
+          <a href="lung-triage.html">&larr; Previous: Lung histopathology triage</a>
+          <a href="readalong.html">Next: ReadAlong &rarr;</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <strong>Abdirahman Abdiaziz</strong>
+          Bristol, UK<br>
+          AI-native builder. TypeScript, Python and agents.<br><br>
+          Built with AI assistance. Every line reviewed, every claim checked.
+        </div>
+        <div>
+          <strong>Navigate</strong>
+          <div class="footer-links">
+            <a href="../index.html#work">Work</a>
+            <a href="../index.html#harness">Harness</a>
+            <a href="../index.html#experience">Experience</a>
+            <a href="../repositories.html">Repositories</a>
+            <a href="../assets/Abdirahman-Abdiaziz-CV-Newpage.pdf">CV</a>
+          </div>
+        </div>
+        <div>
+          <strong>Elsewhere</strong>
+          <div class="footer-links">
+            <a href="mailto:abdiaziz141024@gmail.com">Email</a>
+            <a href="https://github.com/Abdiaziz96" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/abdirahman-abdiaziz-aa9112136" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+          <br>Static HTML and CSS. No trackers.
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

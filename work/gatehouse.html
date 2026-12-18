@@ -1,0 +1,146 @@
+﻿<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gatehouse | Abdirahman Abdiaziz</title>
+  <meta name="description" content="A phone-first site-access record for a distribution yard. The product is one Excel workbook.">
+  <meta name="author" content="Abdirahman Abdiaziz">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Abdirahman Abdiaziz">
+  <meta property="og:title" content="Gatehouse | Abdirahman Abdiaziz">
+  <meta property="og:description" content="A phone-first site-access record for a distribution yard. The product is one Excel workbook.">
+  <meta property="og:url" content="https://abdiaziz96.github.io/abdiaziz-portfolio/work/gatehouse.html">
+  <meta property="og:image" content="https://abdiaziz96.github.io/abdiaziz-portfolio/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gatehouse | Abdirahman Abdiaziz">
+  <meta name="twitter:description" content="A phone-first site-access record for a distribution yard. The product is one Excel workbook.">
+  <meta name="twitter:image" content="https://abdiaziz96.github.io/abdiaziz-portfolio/assets/og.png">
+  <link rel="canonical" href="https://abdiaziz96.github.io/abdiaziz-portfolio/work/gatehouse.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/Newsreader.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="Abdirahman Abdiaziz, home">
+        <span class="brand-mark" aria-hidden="true">AA</span>
+        <span>Abdirahman Abdiaziz</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><a href="../index.html#work" aria-current="page">Work</a><a href="../index.html#harness">Harness</a><a href="../index.html#experience">Experience</a><a href="../repositories.html">Repositories</a><a class="nav-cv" href="../assets/Abdirahman-Abdiaziz-CV-Newpage.pdf">CV</a></nav>
+    </div>
+  </header>
+  <main id="main">
+<article>
+  <header class="inner-header">
+    <div class="wrap">
+      <a class="back-link" href="../index.html#work">&larr; All work</a>
+      <p class="case-kicker">Case study / 01</p>
+      <h1 class="case-title">Gatehouse</h1>
+      <p class="case-deck">A phone-first record of who comes onto a distribution site and what vehicle they move. The product is one workbook that the office can open and an analyst can query.</p>
+      <dl class="case-spec">
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Stack</dt><dd>Next.js 15, React 19, TypeScript, Tailwind, ExcelJS</dd></div>
+        <div><dt>Status</dt><dd>Prototype. Sample data only.</dd></div>
+        <div><dt>Links</dt><dd><a href="https://dhl-forms.vercel.app" target="_blank" rel="noopener">Live prototype</a> / <a href="https://github.com/Abdiaziz96/DHLForms" target="_blank" rel="noopener">Repository</a></dd></div>
+      </dl>
+    </div>
+  </header>
+  <div class="case-body">
+    <div class="wrap">
+      <p class="case-lead">The yard already had a process. It lived on paper, and the paper reached the desk after the driver had gone. The brief was to make the record at the point of work, not to replace the operation.</p>
+      <div class="narrow">
+        <h2>The problem</h2>
+        <p>A driver leaves the yard with a paper brief. The transport desk later reads it, types it up, and follows up anything that looks wrong. The same record is needed for safety, compliance and reporting.</p><p>The people completing the form are outdoors, often in the rain, one-handed, with a vehicle waiting. If it takes a minute, it will be skipped. The design constraint was not a screen. It was a wet hand and a departure time.</p>
+        <h2>What I built</h2>
+        <ul>
+          <li>A Next.js and TypeScript app with phone-first driver debrief and brief flows, a typed record model and a single Excel workbook store.</li>
+          <li>A 25-column workbook where each movement is one row. The columns are defined once and reused by the form, the API and the export.</li>
+          <li>A server-side risk model with nine weighted factors and three bands: clear, check and stop. A declared height that exceeds a route restriction scores 6 on its own and puts the departure in red.</li>
+          <li>Atomic writes through a temporary file and rename, serialised through a single promise chain. If the disk is read-only, the API reports persisted false instead of pretending the row was saved.</li>
+          <li>Signed admin API routes, an admin gate around record reads, environment-based white labelling and a separate export.</li>
+        </ul>
+      </div>
+      <ol class="pipeline" aria-label="How the work moves">
+        <li><b>Driver</b>A brief or debrief on a phone, in the yard.</li>
+        <li><b>Record</b>One typed movement, one row.</li>
+        <li><b>Risk</b>Nine factors, calculated on the server.</li>
+        <li><b>Office</b>One readable workbook for people and analysis.</li>
+      </ol>
+      <div class="narrow">
+        <h2>Decisions</h2>
+        <ul>
+          <li><b>The workbook is the product.</b> The operation asked for one accumulating file it could open by hand. A database can come later behind the same interface.</li>
+          <li><b>Risk is calculated on the server.</b> A score the device could set would be worthless as a safety signal.</li>
+          <li><b>Fail loudly, not silently.</b> A read-only host returns persisted false. A failed write is visible.</li>
+          <li><b>Sample data until the rules exist.</b> The workbook holds names, registrations and heights. The prototype uses invented data while retention and access are unresolved.</li>
+        </ul>
+        <h2>What is real, and what is not</h2>
+        <div class="truth-grid">
+          <div>
+            <h3>Built</h3>
+            <ul>
+          <li>Driver brief and debrief flows, the typed model and the workbook store.</li>
+          <li>Server-side risk scoring, bridge-height conflict checks and export.</li>
+          <li>Admin API routes with signed sessions and environment-based white labelling.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Not there yet</h3>
+            <ul>
+          <li>Several linked screens are not built. The admin and warehouse interfaces are incomplete, and one route is still an unverified guess.</li>
+          <li>The service worker exists but is never registered. The offline queue is written but not mounted.</li>
+          <li>Bridge names, road references and clearances are invented. They must be replaced with verified route data before anyone acts on them.</li>
+          <li>There is no retention or archival policy. That is a decision for the operation, not a default for the code.</li>
+          <li>This is an independent prototype. It is not connected to DHL or any live site system.</li>
+            </ul>
+          </div>
+        </div>
+        <h2>What I would do next</h2>
+        <p>Finish the admin and warehouse screens, wire the offline queue, replace the unverified route data with checked bridge information, and agree retention and access rules with the operation before any real record is written.</p>
+        <p class="note"><strong>Status:</strong> independent prototype, sample data only. It is not a DHL system and it is not in operational use.</p>
+        <nav class="next-work" aria-label="More work">
+          <a href="../index.html#work">&larr; All work</a>
+          <a href="lung-triage.html">Next: Lung histopathology triage &rarr;</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <strong>Abdirahman Abdiaziz</strong>
+          Bristol, UK<br>
+          AI-native builder. TypeScript, Python and agents.<br><br>
+          Built with AI assistance. Every line reviewed, every claim checked.
+        </div>
+        <div>
+          <strong>Navigate</strong>
+          <div class="footer-links">
+            <a href="../index.html#work">Work</a>
+            <a href="../index.html#harness">Harness</a>
+            <a href="../index.html#experience">Experience</a>
+            <a href="../repositories.html">Repositories</a>
+            <a href="../assets/Abdirahman-Abdiaziz-CV-Newpage.pdf">CV</a>
+          </div>
+        </div>
+        <div>
+          <strong>Elsewhere</strong>
+          <div class="footer-links">
+            <a href="mailto:abdiaziz141024@gmail.com">Email</a>
+            <a href="https://github.com/Abdiaziz96" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/abdirahman-abdiaziz-aa9112136" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+          <br>Static HTML and CSS. No trackers.
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

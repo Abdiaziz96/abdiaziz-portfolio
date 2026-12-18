@@ -1,0 +1,144 @@
+﻿<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lung histopathology triage | Abdirahman Abdiaziz</title>
+  <meta name="description" content="Public data to Grad-CAM heatmap, in a path a reviewer can inspect.">
+  <meta name="author" content="Abdirahman Abdiaziz">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Abdirahman Abdiaziz">
+  <meta property="og:title" content="Lung histopathology triage | Abdirahman Abdiaziz">
+  <meta property="og:description" content="Public data to Grad-CAM heatmap, in a path a reviewer can inspect.">
+  <meta property="og:url" content="https://abdiaziz96.github.io/abdiaziz-portfolio/work/lung-triage.html">
+  <meta property="og:image" content="https://abdiaziz96.github.io/abdiaziz-portfolio/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lung histopathology triage | Abdirahman Abdiaziz">
+  <meta name="twitter:description" content="Public data to Grad-CAM heatmap, in a path a reviewer can inspect.">
+  <meta name="twitter:image" content="https://abdiaziz96.github.io/abdiaziz-portfolio/assets/og.png">
+  <link rel="canonical" href="https://abdiaziz96.github.io/abdiaziz-portfolio/work/lung-triage.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/Newsreader.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="Abdirahman Abdiaziz, home">
+        <span class="brand-mark" aria-hidden="true">AA</span>
+        <span>Abdirahman Abdiaziz</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><a href="../index.html#work" aria-current="page">Work</a><a href="../index.html#harness">Harness</a><a href="../index.html#experience">Experience</a><a href="../repositories.html">Repositories</a><a class="nav-cv" href="../assets/Abdirahman-Abdiaziz-CV-Newpage.pdf">CV</a></nav>
+    </div>
+  </header>
+  <main id="main">
+<article>
+  <header class="inner-header">
+    <div class="wrap">
+      <a class="back-link" href="../index.html#work">&larr; All work</a>
+      <p class="case-kicker">Case study / 02</p>
+      <h1 class="case-title">Lung histopathology triage</h1>
+      <p class="case-deck">A lung histopathology classifier with the path around it: a public dataset, an evaluation check, a Python API, Grad-CAM heatmaps and a review screen.</p>
+      <dl class="case-spec">
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Stack</dt><dd>Python, PyTorch, FastAPI, TypeScript, Docker</dd></div>
+        <div><dt>Status</dt><dd>Working prototype. Public data only.</dd></div>
+        <div><dt>Links</dt><dd><a href="https://lung-histopathology-triage.vercel.app" target="_blank" rel="noopener">Live demo</a> / <a href="https://github.com/Abdiaziz96/LungHistopathology-Triage" target="_blank" rel="noopener">Repository</a></dd></div>
+      </dl>
+    </div>
+  </header>
+  <div class="case-body">
+    <div class="wrap">
+      <p class="case-lead">A model that returns a label in a notebook is not a tool. A reviewer needs a probability, a reason to look closer and a way to see what the model looked at. I built that path while keeping its limits visible.</p>
+      <div class="narrow">
+        <h2>The problem</h2>
+        <p>Digital pathology is not short of images. It is short of safe ways to route attention. A useful prototype has to make the input, the model and the uncertainty legible to someone who did not train it.</p><p>It also has to be honest about how far it is from clinical use. A plausible screenshot can imply more confidence than the evidence supports.</p>
+        <h2>What I built</h2>
+        <ul>
+          <li>A public LC25000 data path, a three-class lung classifier (adenocarcinoma, squamous cell carcinoma and benign) and a training and evaluation route.</li>
+          <li>An evaluation script that tests every mapping of the model's three lung output positions to the class names before reporting accuracy. Label order can diverge silently from label names.</li>
+          <li>A FastAPI service for single and batch image prediction, with a health check, probabilities and Grad-CAM heatmap output.</li>
+          <li>A browser review screen showing the prediction, confidence and heatmap, plus Docker and Railway deployment notes.</li>
+        </ul>
+      </div>
+      <ol class="pipeline" aria-label="How the work moves">
+        <li><b>Data</b>Public LC25000 image samples.</li>
+        <li><b>Evaluate</b>Train, test and check the label mapping.</li>
+        <li><b>Serve</b>FastAPI prediction and Grad-CAM output.</li>
+        <li><b>Review</b>Prediction, confidence and heatmap on screen.</li>
+      </ol>
+      <div class="narrow">
+        <h2>Decisions</h2>
+        <ul>
+          <li><b>Show the evidence, not just the label.</b> A heatmap gives the reviewer a sanity check and gives the builder a debugging window.</li>
+          <li><b>Treat label mapping as a first-class risk.</b> Model output positions and class names are separate facts until proven otherwise.</li>
+          <li><b>Keep the clinical claim small.</b> The prototype is not a medical device and is not validated for diagnosis.</li>
+          <li><b>Separate model, API and interface.</b> Each part can be tested and replaced without rewriting the others.</li>
+        </ul>
+        <h2>What is real, and what is not</h2>
+        <div class="truth-grid">
+          <div>
+            <h3>Built</h3>
+            <ul>
+          <li>Training and evaluation scripts, the model definition and an evaluation file that checks label mappings.</li>
+          <li>FastAPI endpoints, Grad-CAM output and a browser interface.</li>
+          <li>Deployment notes for Docker and Railway, and a public live demo.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Not there yet</h3>
+            <ul>
+          <li>No clinical validation, regulatory approval, external validation or calibration study.</li>
+          <li>No patient data from a trust or hospital. The project uses public data.</li>
+          <li>The live demo is a prototype. It is not a diagnostic service and was not deployed by an NHS organisation.</li>
+          <li>The interface is styled for a clinical reviewer. That style is not evidence of clinical fitness.</li>
+            </ul>
+          </div>
+        </div>
+        <h2>What I would do next</h2>
+        <p>Run external validation and calibration, write a model card, add audit logging and access control, and study the reviewer workflow before anything gets near a patient.</p>
+        <p class="note"><strong>Status:</strong> working prototype with public data only. Not for clinical use. Not a medical device.</p>
+        <nav class="next-work" aria-label="More work">
+          <a href="gatehouse.html">&larr; Previous: Gatehouse</a>
+          <a href="harness.html">Next: The build harness &rarr;</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <strong>Abdirahman Abdiaziz</strong>
+          Bristol, UK<br>
+          AI-native builder. TypeScript, Python and agents.<br><br>
+          Built with AI assistance. Every line reviewed, every claim checked.
+        </div>
+        <div>
+          <strong>Navigate</strong>
+          <div class="footer-links">
+            <a href="../index.html#work">Work</a>
+            <a href="../index.html#harness">Harness</a>
+            <a href="../index.html#experience">Experience</a>
+            <a href="../repositories.html">Repositories</a>
+            <a href="../assets/Abdirahman-Abdiaziz-CV-Newpage.pdf">CV</a>
+          </div>
+        </div>
+        <div>
+          <strong>Elsewhere</strong>
+          <div class="footer-links">
+            <a href="mailto:abdiaziz141024@gmail.com">Email</a>
+            <a href="https://github.com/Abdiaziz96" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/abdirahman-abdiaziz-aa9112136" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+          <br>Static HTML and CSS. No trackers.
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

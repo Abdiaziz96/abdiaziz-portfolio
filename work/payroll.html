@@ -1,0 +1,142 @@
+﻿<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DHL Payroll Answers | Abdirahman Abdiaziz</title>
+  <meta name="description" content="A question queue and searchable FAQ for the payroll questions that come round every month.">
+  <meta name="author" content="Abdirahman Abdiaziz">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Abdirahman Abdiaziz">
+  <meta property="og:title" content="DHL Payroll Answers | Abdirahman Abdiaziz">
+  <meta property="og:description" content="A question queue and searchable FAQ for the payroll questions that come round every month.">
+  <meta property="og:url" content="https://abdiaziz96.github.io/abdiaziz-portfolio/work/payroll.html">
+  <meta property="og:image" content="https://abdiaziz96.github.io/abdiaziz-portfolio/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DHL Payroll Answers | Abdirahman Abdiaziz">
+  <meta name="twitter:description" content="A question queue and searchable FAQ for the payroll questions that come round every month.">
+  <meta name="twitter:image" content="https://abdiaziz96.github.io/abdiaziz-portfolio/assets/og.png">
+  <link rel="canonical" href="https://abdiaziz96.github.io/abdiaziz-portfolio/work/payroll.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/Newsreader.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="Abdirahman Abdiaziz, home">
+        <span class="brand-mark" aria-hidden="true">AA</span>
+        <span>Abdirahman Abdiaziz</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><a href="../index.html#work" aria-current="page">Work</a><a href="../index.html#harness">Harness</a><a href="../index.html#experience">Experience</a><a href="../repositories.html">Repositories</a><a class="nav-cv" href="../assets/Abdirahman-Abdiaziz-CV-Newpage.pdf">CV</a></nav>
+    </div>
+  </header>
+  <main id="main">
+<article>
+  <header class="inner-header">
+    <div class="wrap">
+      <a class="back-link" href="../index.html#work">&larr; All work</a>
+      <p class="case-kicker">Case study / 06</p>
+      <h1 class="case-title">DHL Payroll Answers</h1>
+      <p class="case-deck">A demonstration of the path from a repeated question to an answer the next person can find. It is a static site, and it says so.</p>
+      <dl class="case-spec">
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Stack</dt><dd>HTML, CSS, JavaScript, localStorage</dd></div>
+        <div><dt>Status</dt><dd>Demo. Local-only data.</dd></div>
+        <div><dt>Links</dt><dd><a href="https://dhlpayroll.vercel.app" target="_blank" rel="noopener">Live demo</a> / <a href="https://github.com/Abdiaziz96/DHLPayroll" target="_blank" rel="noopener">Repository</a></dd></div>
+      </dl>
+    </div>
+  </header>
+  <div class="case-body">
+    <div class="wrap">
+      <p class="case-lead">The project is small on purpose. The interesting part is the data boundary: one store API, two screens and an honest line between what local storage can do and what a real service would need.</p>
+      <div class="narrow">
+        <h2>The problem</h2>
+        <p>The same payroll questions arrive repeatedly, and the person who knows the answer becomes the queue. A FAQ and a question queue could make the knowledge reusable.</p><p>The prototype needed to show that flow without pretending to hold live payroll data.</p>
+        <h2>What I built</h2>
+        <ul>
+          <li>A public page with an ask box, search, FAQ accordion and a one-at-a-time opening rule.</li>
+          <li>An admin page with a question queue, answer forms, publish and unpublish, edit and delete, and category filters.</li>
+          <li>A store module with one flat API. The demo uses browser storage, export and import, and a single commit path.</li>
+          <li>51 automated checks in a headless browser, including interactions and overflow at 320, 390, 768 and 1440 pixels.</li>
+          <li>Static files, no build step, no network request.</li>
+        </ul>
+      </div>
+      <ol class="pipeline" aria-label="How the work moves">
+        <li><b>Ask</b>A colleague asks a payroll question.</li>
+        <li><b>Queue</b>The question waits for the person who can answer.</li>
+        <li><b>Answer</b>An answer is written and published.</li>
+        <li><b>Find</b>The next person searches the FAQ.</li>
+      </ol>
+      <div class="narrow">
+        <h2>Decisions</h2>
+        <ul>
+          <li><b>Local-only for the demo.</b> A question on one laptop cannot reach another. The README says that plainly.</li>
+          <li><b>One write path.</b> A single commit function means a backend can replace the browser store without rewriting the pages.</li>
+          <li><b>Example figures, clearly labeled.</b> No real policy, no personal data.</li>
+        </ul>
+        <h2>What is real, and what is not</h2>
+        <div class="truth-grid">
+          <div>
+            <h3>Built</h3>
+            <ul>
+          <li>A working public demo with a question queue, FAQ, search, browser storage and an export and import path.</li>
+          <li>A suite of 51 headless browser checks for the interaction and layout.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Not there yet</h3>
+            <ul>
+          <li>No backend, login, shared state or audit trail. The admin link is not protected.</li>
+          <li>It is not connected to DHL, not a payroll system and not in internal use.</li>
+          <li>The sample pay dates, cut-offs and rates are examples, not policy.</li>
+            </ul>
+          </div>
+        </div>
+        <h2>What I would do next</h2>
+        <p>Replace the browser store with an API, add authentication and audit logging, and have the policy content signed off by the people who own it.</p>
+        <p class="note"><strong>Status:</strong> independent demo with example figures. Not a DHL system and not a payroll service.</p>
+        <nav class="next-work" aria-label="More work">
+          <a href="shift-request.html">&larr; Previous: Shift Request</a>
+          <a href="../index.html#work">All work &rarr;</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <strong>Abdirahman Abdiaziz</strong>
+          Bristol, UK<br>
+          AI-native builder. TypeScript, Python and agents.<br><br>
+          Built with AI assistance. Every line reviewed, every claim checked.
+        </div>
+        <div>
+          <strong>Navigate</strong>
+          <div class="footer-links">
+            <a href="../index.html#work">Work</a>
+            <a href="../index.html#harness">Harness</a>
+            <a href="../index.html#experience">Experience</a>
+            <a href="../repositories.html">Repositories</a>
+            <a href="../assets/Abdirahman-Abdiaziz-CV-Newpage.pdf">CV</a>
+          </div>
+        </div>
+        <div>
+          <strong>Elsewhere</strong>
+          <div class="footer-links">
+            <a href="mailto:abdiaziz141024@gmail.com">Email</a>
+            <a href="https://github.com/Abdiaziz96" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/abdirahman-abdiaziz-aa9112136" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+          <br>Static HTML and CSS. No trackers.
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

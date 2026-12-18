@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://abdiaziz96.github.io/abdiaziz-portfolio/sitemap.xml

@@ -1,0 +1,141 @@
+﻿<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shift Request | Abdirahman Abdiaziz</title>
+  <meta name="description" content="Route availability and shift requests for a transport operation, without a server.">
+  <meta name="author" content="Abdirahman Abdiaziz">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Abdirahman Abdiaziz">
+  <meta property="og:title" content="Shift Request | Abdirahman Abdiaziz">
+  <meta property="og:description" content="Route availability and shift requests for a transport operation, without a server.">
+  <meta property="og:url" content="https://abdiaziz96.github.io/abdiaziz-portfolio/work/shift-request.html">
+  <meta property="og:image" content="https://abdiaziz96.github.io/abdiaziz-portfolio/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shift Request | Abdirahman Abdiaziz">
+  <meta name="twitter:description" content="Route availability and shift requests for a transport operation, without a server.">
+  <meta name="twitter:image" content="https://abdiaziz96.github.io/abdiaziz-portfolio/assets/og.png">
+  <link rel="canonical" href="https://abdiaziz96.github.io/abdiaziz-portfolio/work/shift-request.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/Newsreader.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="Abdirahman Abdiaziz, home">
+        <span class="brand-mark" aria-hidden="true">AA</span>
+        <span>Abdirahman Abdiaziz</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><a href="../index.html#work" aria-current="page">Work</a><a href="../index.html#harness">Harness</a><a href="../index.html#experience">Experience</a><a href="../repositories.html">Repositories</a><a class="nav-cv" href="../assets/Abdirahman-Abdiaziz-CV-Newpage.pdf">CV</a></nav>
+    </div>
+  </header>
+  <main id="main">
+<article>
+  <header class="inner-header">
+    <div class="wrap">
+      <a class="back-link" href="../index.html#work">&larr; All work</a>
+      <p class="case-kicker">Case study / 05</p>
+      <h1 class="case-title">Shift Request</h1>
+      <p class="case-deck">A route and start-time request tool for a transport operation. The whole thing is one file, because the first version had to be testable before it had infrastructure.</p>
+      <dl class="case-spec">
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Stack</dt><dd>HTML, CSS, JavaScript, browser storage</dd></div>
+        <div><dt>Status</dt><dd>Working front-end prototype. Local data only.</dd></div>
+        <div><dt>Links</dt><dd><a href="https://github.com/Abdiaziz96/ShiftRequest" target="_blank" rel="noopener">Repository</a> / Live demo not linked</dd></div>
+      </dl>
+    </div>
+  </header>
+  <div class="case-body">
+    <div class="wrap">
+      <p class="case-lead">The operation&#x27;s schedule is not a list of jobs. It is contracts against start times, with routes that can be one trailer or two drops and a reload. Drivers need to see what is actually running. Planners need to see the gaps.</p>
+      <div class="narrow">
+        <h2>The problem</h2>
+        <p>A driver asks what is available at their start time. A planner asks who can cover a route. The answer lives in a spreadsheet and a conversation.</p><p>The first version had to make availability visible and capture a request without a server, an install or a shared account.</p>
+        <h2>What I built</h2>
+        <ul>
+          <li>A single HTML file with the driver and planner interfaces, styling and behaviour.</li>
+          <li>A driver view: choose a start time, see the routes for the selected contract, select a route and submit a request with a name, date and note.</li>
+          <li>A planner view: contracts, start times, a coverage matrix, route definitions with ordered stops, requests, and backup and restore.</li>
+          <li>A device code so requests from two people with the same first name remain distinct.</li>
+          <li>A 29-check deterministic test suite that runs the page's real script against a fake DOM.</li>
+        </ul>
+      </div>
+      <ol class="pipeline" aria-label="How the work moves">
+        <li><b>Planner</b>Contracts, start times and routes.</li>
+        <li><b>Driver</b>Pick a time and see what is running.</li>
+        <li><b>Request</b>A route request saved on the device.</li>
+        <li><b>Transfer</b>Share or export it to the planner.</li>
+      </ol>
+      <div class="narrow">
+        <h2>Decisions</h2>
+        <ul>
+          <li><b>One file was a constraint, not a shortcut.</b> It can be emailed to a colleague and opened on a phone without a build step.</li>
+          <li><b>Blank stays blank.</b> If a contract has no route at a start time, the list is empty. No filler.</li>
+          <li><b>Use the browser for what it can do.</b> Storage, export and the share sheet replace a backend in the prototype.</li>
+        </ul>
+        <h2>What is real, and what is not</h2>
+        <div class="truth-grid">
+          <div>
+            <h3>Built</h3>
+            <ul>
+          <li>A working front-end prototype with driver and planner flows, backup and import, and deterministic checks.</li>
+          <li>A no-server data model that can be dropped into a real backend later.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Not there yet</h3>
+            <ul>
+          <li>No server, authentication, shared data or multi-device sync. Requests live on the device.</li>
+          <li>The public demo contains operational labels from a real operation. I do not link it from this portfolio, and I would not share it outside the team that owns those labels.</li>
+            </ul>
+          </div>
+        </div>
+        <h2>What I would do next</h2>
+        <p>Add a server-side store with access control and live updates, or keep it local and improve the import and export workflow. Either way, clean the labels before it goes further.</p>
+        <p class="note"><strong>Privacy note:</strong> the public demo is intentionally not linked. Its source data includes labels from a real operation.</p>
+        <nav class="next-work" aria-label="More work">
+          <a href="readalong.html">&larr; Previous: ReadAlong</a>
+          <a href="payroll.html">Next: DHL Payroll Answers &rarr;</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <strong>Abdirahman Abdiaziz</strong>
+          Bristol, UK<br>
+          AI-native builder. TypeScript, Python and agents.<br><br>
+          Built with AI assistance. Every line reviewed, every claim checked.
+        </div>
+        <div>
+          <strong>Navigate</strong>
+          <div class="footer-links">
+            <a href="../index.html#work">Work</a>
+            <a href="../index.html#harness">Harness</a>
+            <a href="../index.html#experience">Experience</a>
+            <a href="../repositories.html">Repositories</a>
+            <a href="../assets/Abdirahman-Abdiaziz-CV-Newpage.pdf">CV</a>
+          </div>
+        </div>
+        <div>
+          <strong>Elsewhere</strong>
+          <div class="footer-links">
+            <a href="mailto:abdiaziz141024@gmail.com">Email</a>
+            <a href="https://github.com/Abdiaziz96" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/abdirahman-abdiaziz-aa9112136" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+          <br>Static HTML and CSS. No trackers.
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
