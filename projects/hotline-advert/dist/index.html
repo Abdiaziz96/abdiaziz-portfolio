@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06090d">
+  <title>Hotline Kebab Pizza · Unapologetically Hot</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23e02634'/><text x='32' y='45' text-anchor='middle' font-family='Arial' font-size='38' font-weight='900' fill='%23fff'>H</text></svg>">
+  <script type="module" crossorigin src="./assets/index-wQjypZts.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-yfCpIYaG.css">
+</head>
+<body>
+  <div id="app">
+    <div id="scene-wrap" aria-label="3D Hotline Kebab Pizza advert"></div>
+
+    <div id="loading">
+      <div class="loading-card">
+        <div class="loading-mark">H</div>
+        <p class="eyebrow">72 STAPLETON ROAD · BS5 0RB</p>
+        <h1>HOTLINE</h1>
+        <p class="loading-sub">Warming the oven, loading the kebab…</p>
+        <div class="loading-bar"><i></i></div>
+      </div>
+    </div>
+
+    <div id="hud">
+      <header class="topbar">
+        <div class="brand card">
+          <div class="brand-mark">H</div>
+          <div class="brand-copy">
+            <strong>HOTLINE</strong>
+            <span>KEBAB · PIZZA</span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <div class="open-card card"><i></i> OPEN TILL 02:00</div>
+          <button class="icon-btn" id="replayBtn" aria-label="Replay advert" title="Replay advert">↻</button>
+        </div>
+      </header>
+
+      <section class="stage-wrap" aria-live="polite">
+        <div class="stage-top">
+          <span class="eyebrow" id="stepCount">01 / 04</span>
+          <span class="stage-tag" id="stepTag">NIGHT</span>
+        </div>
+        <div class="steps" id="steps">
+          <button class="step is-active" data-step="0"><i></i>NIGHT</button>
+          <button class="step" data-step="1"><i></i>PIZZA</button>
+          <button class="step" data-step="2"><i></i>KEBAB</button>
+          <button class="step" data-step="3"><i></i>2AM</button>
+        </div>
+        <div class="stage-card card">
+          <h2 id="stageTitle">The city’s quiet.<br><em>We’re not.</em></h2>
+          <p id="stageCopy">It’s 1:47am. Hotline is still hot.</p>
+          <p class="mobile-order">ORDER · 0117 987 2883</p>
+          <div class="stage-progress"><i id="stageProgress"></i></div>
+        </div>
+        <button class="play-btn" id="playBtn"><span>▶</span> PLAY ADVERT</button>
+      </section>
+
+      <aside class="order-card card">
+        <span class="eyebrow">ORDER HOTLINE</span>
+        <a class="phone" href="tel:01179872883">0117 987 2883</a>
+        <p>72 Stapleton Road · BS5 0RB</p>
+        <div class="price-row">
+          <span>9" <b>£8</b></span>
+          <span>12" <b>£10</b></span>
+          <span>16" <b>£14</b></span>
+        </div>
+      </aside>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>UNAPOLOGETICALLY HOT</span><i></i>
+          <span>9" £8 · 12" £10 · 16" £14</span><i></i>
+          <span>DONER &amp; CHIPS £6.50</span><i></i>
+          <span>OPEN TILL 02:00 · EVERY NIGHT</span><i></i>
+          <span>UNAPOLOGETICALLY HOT</span><i></i>
+          <span>9" £8 · 12" £10 · 16" £14</span><i></i>
+          <span>DONER &amp; CHIPS £6.50</span><i></i>
+          <span>OPEN TILL 02:00 · EVERY NIGHT</span><i></i>
+        </div>
+      </div>
+
+      <div class="micro">MENU DATA · JUST EAT 240215 · HOTLINE KEBABS</div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+  </div>
+
+</body>
+</html>

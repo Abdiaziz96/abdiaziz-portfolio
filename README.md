@@ -14,6 +14,7 @@ Live: https://abdiaziz96.github.io/abdiaziz-portfolio/
 | `assets/styles.css` | The whole design system |
 | `Abdirahman-Abdiaziz-CV.pdf` | Two-page CV |
 | `Abdirahman-Abdiaziz-Cover-Letter.pdf` | One-page cover letter |
+| `projects/` | BS5 takeaway market dataset, the Hotline dashboard, the Hotline Kebab Pizza advert |
 | `.nojekyll` | Tells GitHub Pages to skip Jekyll |
 
 ## Design
@@ -23,6 +24,11 @@ The bold move is the five-step run trace in the hero, drawn on load from routing
 around it stays quiet. No rounded cards, no gradients and no hover on every block.
 
 Type is Archivo, with JetBrains Mono for data and code.
+
+## Two harnesses
+
+I use both. The laptop harness is the one I build. DSH Phone is the third-party Android harness at
+https://github.com/railgun0325/dsh-phone. I did not write that one.
 
 ## What changed
 

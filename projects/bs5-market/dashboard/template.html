@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barwaaqo Coffee &amp; Dessert — BS5 Market Dashboard</title>
+<style>
+  :root{
+    --bg:#f3eee4;
+    --paper:#fffdf8;
+    --ink:#1c2725;
+    --muted:#6e6b61;
+    --line:#ded6c7;
+    --navy:#182a30;
+    --navy2:#243b40;
+    --cream:#f7f1e4;
+    --accent:#b64b32;
+    --accent2:#d98b3a;
+    --teal:#2a7a72;
+    --blue:#3d6f91;
+    --red:#a83a2d;
+    --shadow:0 18px 45px rgba(28,39,37,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1000px 500px at 85% -10%, rgba(217,139,58,.10), transparent 60%),
+      radial-gradient(800px 400px at 0% 20%, rgba(42,122,114,.08), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1440px;margin:0 auto;padding:22px 18px 60px}
+  .hero{
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.05), transparent 45%),
+      linear-gradient(120deg, var(--navy), var(--navy2));
+    color:var(--cream);
+    border-radius:26px;
+    padding:30px 34px 32px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero:after{
+    content:"";position:absolute;right:-90px;top:-110px;width:360px;height:360px;
+    border:1px solid rgba(247,241,228,.12);border-radius:50%;
+    box-shadow:0 0 0 38px rgba(247,241,228,.035), 0 0 0 76px rgba(247,241,228,.025);
+    pointer-events:none;
+  }
+  .topline{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:26px;position:relative;z-index:1}
+  .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#d9cbb4;font-weight:700}
+  .date-pill{font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(247,241,228,.25);padding:6px 10px;border-radius:999px;color:#e8ddcb}
+  .hero-grid{display:grid;grid-template-columns:1.5fr .8fr;gap:28px;align-items:end;position:relative;z-index:1}
+  h1{
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight:400;
+    font-size:clamp(42px, 6vw, 78px);
+    line-height:.92;
+    letter-spacing:-.035em;
+    margin:0 0 14px;
+  }
+  h1 em{font-style:italic;color:#e3b477}
+  .addr{margin:0 0 8px;font-size:15px;letter-spacing:.02em;color:#e8ddcb}
+  .lede{margin:10px 0 0;max-width:640px;color:#cfc4b2;font-size:15px}
+  .profile{
+    border:1px solid rgba(247,241,228,.18);
+    border-radius:18px;
+    padding:8px 16px;
+    background:rgba(255,255,255,.04);
+    backdrop-filter: blur(6px);
+  }
+  .profile-row{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid rgba(247,241,228,.12);font-size:12px;color:#cfc4b2}
+  .profile-row:last-child{border-bottom:0}
+  .profile-row strong{color:#f7f1e4;font-size:13px;text-align:right}
+  .profile-row strong.warn{color:#ffb38f}
+  .profile-row small{font-weight:400;color:#b9ada0;display:block;font-size:10px}
+  .notice{
+    display:grid;grid-template-columns:auto 1fr;gap:14px;
+    margin:18px 0 0;padding:16px 18px;
+    border:1px solid #e5c9a6;border-left:4px solid var(--accent2);
+    background:#fff8ec;border-radius:14px;font-size:13.5px;color:#4b3a25;
+  }
+  .notice b{color:#2a2117}
+  .notice .icon{font-size:19px;line-height:1.2}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+  .kpi{
+    background:var(--paper);border:1px solid var(--line);border-radius:18px;
+    padding:18px 18px 16px;box-shadow:0 8px 24px rgba(28,39,37,.04);
+    position:relative;overflow:hidden;
+  }
+  .kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--teal)}
+  .kpi:nth-child(2):before{background:var(--accent2)}
+  .kpi:nth-child(3):before{background:var(--blue)}
+  .kpi:nth-child(4):before{background:var(--accent)}
+  .kpi .label{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .kpi .value{font-family:Georgia, serif;font-size:36px;line-height:1.05;margin:7px 0 2px;letter-spacing:-.03em}
+  .kpi .sub{font-size:12px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:16px}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:20px;
+    padding:20px 20px 18px;box-shadow:0 8px 26px rgba(28,39,37,.045);
+    min-width:0;
+  }
+  .col-7{grid-column:span 7}.col-5{grid-column:span 5}.col-12{grid-column:span 12}.col-4{grid-column:span 4}.col-8{grid-column:span 8}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+  h2{font-family:Georgia, serif;font-weight:400;font-size:23px;letter-spacing:-.02em;margin:0}
+  .card-head .meta{font-size:11px;color:var(--muted);text-align:right;white-space:nowrap}
+  .note{font-size:11.5px;color:var(--muted);margin:10px 0 0}
+  .chart{width:100%;min-height:260px}
+  .chart svg{width:100%;height:auto;display:block;overflow:visible}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:8px}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:1px}
+  .bars{display:flex;flex-direction:column;gap:11px;margin-top:8px}
+  .bar-row{display:grid;grid-template-columns:92px 1fr 42px;gap:10px;align-items:center;font-size:12px}
+  .bar-row .lab{color:#3e4542;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-track{height:10px;background:#eee8dc;border-radius:999px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:var(--teal)}
+  .bar-row .n{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+  .table-wrap{max-height:540px;overflow:auto;border:1px solid var(--line);border-radius:14px;margin-top:6px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  thead th{
+    position:sticky;top:0;background:#faf6ed;z-index:1;
+    text-align:left;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+    padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  tbody td{padding:9px 10px;border-bottom:1px solid #eee7da;vertical-align:top}
+  tbody tr:hover{background:#fcf8f0}
+  td.name{font-weight:650;min-width:170px}
+  .pill{display:inline-block;border:1px solid #d8cfbf;border-radius:999px;padding:2px 7px;font-size:10px;color:#5c5a52;background:#faf6ed;white-space:nowrap}
+  .pill.je{background:#eef5f3;border-color:#cfe2dd;color:#28675f}
+  .pill.ue{background:#eef2f6;border-color:#d3dee7;color:#355d78}
+  .pill.dr{background:#f7eef0;border-color:#e7cfd5;color:#8e4053}
+  .link{color:var(--teal);text-decoration:none;font-weight:650}
+  .link:hover{text-decoration:underline}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  input,select{
+    font:inherit;font-size:12px;padding:8px 10px;border:1px solid #d8cfbf;border-radius:10px;
+    background:#fffdf8;color:var(--ink);outline:none;
+  }
+  input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(42,122,114,.12)}
+  .entity-table td:first-child{font-weight:700;white-space:nowrap}
+  .entity-table tr.highlight{background:#fff7e9}
+  .entity-table td{font-size:12px;line-height:1.45}
+  .tag{font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--accent)}
+  .small{font-size:11.5px;color:var(--muted)}
+  .footer{margin-top:26px;padding:18px 4px 0;border-top:1px solid #d9d0c0;font-size:11.5px;color:var(--muted)}
+  .footer a{color:var(--teal)}
+  .source-list{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0 0;padding:0;list-style:none}
+  .source-list li:before{content:"↗ ";color:var(--accent2)}
+  .method{font-size:12px;color:#4b4a43}
+  .method b{color:var(--ink)}
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr}
+    .profile{max-width:520px}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .col-7,.col-5,.col-4,.col-8{grid-column:span 12}
+  }
+  @media (max-width:560px){
+    .wrap{padding:12px 10px 40px}
+    .hero{padding:22px 18px;border-radius:20px}
+    .kpis{grid-template-columns:1fr 1fr;gap:10px}
+    .kpi .value{font-size:29px}
+    .card{padding:16px 14px}
+    .card-head{flex-direction:column}
+    .filters{justify-content:flex-start}
+    .bar-row{grid-template-columns:78px 1fr 34px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="topline">
+      <span class="kicker">BS5 · Café Market Intelligence</span>
+      <span class="date-pill">11 December 2026</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>Barwaaqo<br><em>Coffee &amp; Dessert</em></h1>
+        <p class="addr">50 Stapleton Road · Easton · Bristol BS5 0RA</p>
+        <p class="lede">A price-positioning and competitor view of the café market within 2.5 km of 50 Stapleton Road.</p>
+      </div>
+      <div class="profile">
+        <div class="profile-row"><span>Platform listings</span><strong>0</strong></div>
+        <div class="profile-row"><span>Public FSA rating</span><strong class="warn">1 <small>inspected 21 Mar 2026</small></strong></div>
+        <div class="profile-row"><span>Company</span><strong>14806204</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="notice">
+    <div class="icon">⚠</div>
+    <div>
+      <b>Entity check — this is not Barwaaqo Cafe or Barwaaqo Restaurant.</b>
+      This dashboard is about <b>Barwaaqo Coffee &amp; Dessert, 50 Stapleton Road, BS5 0RA</b>.
+      It is a separate business from <b>Barwaaqo Cafe, 7–9 Church Road, BS5 9JJ</b> and
+      <b>Barwaaqo Restaurant, 85–87 Stapleton Road, BS5 0QF</b>.
+      The scraped delivery dataset does <b>not</b> contain a listing for Barwaaqo Coffee &amp; Dessert,
+      so the charts below use the <b>nearby café market</b> as the benchmark, not its own menu.
+    </div>
+  </div>
+
+  <section class="kpis" aria-label="Key metrics">
+    <div class="kpi"><div class="label">Nearby café listings</div><div class="value" id="kpi-near">—</div><div class="sub">within 2.5 km</div></div>
+    <div class="kpi"><div class="label">Median item price</div><div class="value" id="kpi-price">—</div><div class="sub">across nearby café menus</div></div>
+    <div class="kpi"><div class="label">Median rating</div><div class="value" id="kpi-rating">—</div><div class="sub">platform ratings</div></div>
+    <div class="kpi"><div class="label">Cafés with a deal</div><div class="value" id="kpi-deals">—</div><div class="sub">nearby listings</div></div>
+  </section>
+
+  <div class="grid">
+    <section class="card col-7">
+      <div class="card-head">
+        <h2>Price positioning</h2>
+        <div class="meta">menu items · nearby cafés</div>
+      </div>
+      <div id="hist" class="chart" aria-label="Histogram of nearby café menu prices"></div>
+      <p class="note">Every priced menu row within 2.5 km. The dashed line marks the median. Includes drinks, sides and desserts, so it is a market range — not a like-for-like basket.</p>
+    </section>
+
+    <section class="card col-5">
+      <div class="card-head">
+        <h2>Platform mix</h2>
+        <div class="meta">nearby café listings</div>
+      </div>
+      <div id="platform-bars" class="bars"></div>
+      <p class="note">The same physical café can appear on more than one platform. Counts are listings, not unique shops.</p>
+    </section>
+
+    <section class="card col-7">
+      <div class="card-head">
+        <h2>Nearby café map</h2>
+        <div class="meta">2.5 km radius · schematic</div>
+      </div>
+      <div id="map" class="chart" aria-label="Map of nearby cafés"></div>
+      <div class="legend"><span><i class="dot" style="background:#2a7a72"></i>Just Eat</span><span><i class="dot" style="background:#3d6f91"></i>Uber Eats</span><span><i class="dot" style="background:#b64b32"></i>Barwaaqo Coffee</span></div>
+      <p class="note">Schematic longitude/latitude plot, not a street map. Rings are 0.5, 1.0 and 2.0 km from the coffee shop.</p>
+    </section>
+
+    <section class="card col-5">
+      <div class="card-head">
+        <h2>Rating vs distance</h2>
+        <div class="meta">rated listings only</div>
+      </div>
+      <div id="scatter" class="chart" aria-label="Rating versus distance scatter plot"></div>
+      <p class="note">Distance from 50 Stapleton Road. Lower-rated listings near the centre are the closest direct competitors.</p>
+    </section>
+
+    <section class="card col-5">
+      <div class="card-head">
+        <h2>What nearby cafés sell</h2>
+        <div class="meta">top menu categories</div>
+      </div>
+      <div id="cat-bars" class="bars"></div>
+      <p class="note">Raw platform category names, excluding the generic “Uncategorised” bucket.</p>
+    </section>
+
+    <section class="card col-7">
+      <div class="card-head">
+        <h2>Three similarly named businesses</h2>
+        <div class="meta">do not merge these</div>
+      </div>
+      <table class="entity-table">
+        <thead><tr><th>Entity</th><th>Address</th><th>What the data shows</th></tr></thead>
+        <tbody id="entity-body"></tbody>
+      </table>
+      <p class="note">The coffee shop and the café are separate limited companies. The restaurant is a separate trading name at a different address. Treating them as one would be wrong.</p>
+    </section>
+
+    <section class="card col-12">
+      <div class="card-head">
+        <h2>Nearby café competitors</h2>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search venue or postcode…" aria-label="Search venues">
+          <select id="platform-filter" aria-label="Filter by platform">
+            <option value="">All platforms</option>
+            <option>Just Eat</option>
+            <option>Uber Eats</option>
+            <option>Deliveroo</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Venue</th><th>Platform</th><th>Distance</th><th>Rating</th><th>Menu rows</th><th>Median</th><th>Range</th><th>Deal</th><th></th></tr></thead>
+          <tbody id="comp-body"></tbody>
+        </table>
+      </div>
+      <p class="note" id="table-count">—</p>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="method">
+      <b>Method.</b> Café listings and menu prices come from the BS5 delivery-platform dataset
+      (1,031 venues / 421,433 menu rows, collected 9–11 Dec 2026). Distances are straight-line from
+      the FSA geocode for 50 Stapleton Road (51.460196, −2.575135). Public profile facts:
+      FSA FHRS record for “Barwaaqo Coffee and Dessert” (rating 1, inspected 21 Mar 2026) and
+      Companies House 14806204. The coffee shop had no Just Eat, Uber Eats or Deliveroo listing in the dataset.
+    </div>
+    <ul class="source-list">
+      <li><a href="https://ratings.food.gov.uk/business/1727767/FHRS" target="_blank" rel="noopener">FSA record</a></li>
+      <li><a href="https://find-and-update.company-information.service.gov.uk/company/14806204" target="_blank" rel="noopener">Companies House 14806204</a></li>
+      <li><a href="../output/restaurants.csv">restaurants.csv</a></li>
+      <li><a href="../output/menu_items.csv">menu_items.csv</a></li>
+    </ul>
+  </footer>
+</div>
+
+<script>
+window.DASH_DATA = /*__DATA__*/;
+</script>
+<script>
+(function(){
+  const D = window.DASH_DATA;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money = (n) => (n === null || n === undefined || n === '') ? '—' : '£' + Number(n).toFixed(2);
+  const pct = (n, max) => max ? Math.max(1, Math.round(n / max * 100)) : 0;
+
+  $('kpi-near').textContent = D.stats.nearby_listings;
+  $('kpi-price').textContent = money(D.stats.median_price);
+  $('kpi-rating').textContent = D.stats.median_rating ?? '—';
+  $('kpi-deals').textContent = D.stats.with_deals;
+
+  function svgEl(tag, attrs, text){
+    const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k,v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function histogram(){
+    const box = $('hist');
+    const W = 640, H = 300, m = {t:18, r:18, b:44, l:46};
+    const data = D.hist;
+    const max = Math.max(...data.map(d => d.count), 1);
+    const innerW = W - m.l - m.r, innerH = H - m.t - m.b;
+    const barW = innerW / data.length * 0.72;
+    const gap = innerW / data.length;
+    const svg = svgEl('svg', {viewBox:`0 0 ${W} ${H}`, role:'img'});
+    for (let i=0;i<=4;i++){
+      const y = m.t + innerH - innerH*i/4;
+      svg.appendChild(svgEl('line', {x1:m.l, x2:W-m.r, y1:y, y2:y, stroke:'#e9e2d5', 'stroke-width':1}));
+      svg.appendChild(svgEl('text', {x:m.l-9, y:y+4, 'text-anchor':'end', fill:'#8a8477', 'font-size':10}, Math.round(max*i/4)));
+    }
+    data.forEach((d,i) => {
+      const h = innerH * d.count / max;
+      const x = m.l + gap*i + (gap-barW)/2;
+      const y = m.t + innerH - h;
+      const rect = svgEl('rect', {x, y, width:barW, height:Math.max(h,1), rx:4, fill:i===4?'#b64b32':'#2a7a72', opacity:i===4?1:.88});
+      rect.appendChild(svgEl('title', {}, `${d.label}: ${d.count} rows`));
+      svg.appendChild(rect);
+      svg.appendChild(svgEl('text', {x:x+barW/2, y:H-22, 'text-anchor':'middle', fill:'#6e6b61', 'font-size':10}, d.label.replace('£','')));
+      if (d.count) svg.appendChild(svgEl('text', {x:x+barW/2, y:y-6, 'text-anchor':'middle', fill:'#6e6b61', 'font-size':9}, d.count));
+    });
+    // median marker
+    let idx = 0, acc = 0, total = data.reduce((a,b)=>a+b.count,0);
+    const target = total/2;
+    for (let i=0;i<data.length;i++){ acc += data[i].count; if (acc >= target){ idx=i; break; } }
+    const mx = m.l + gap*idx + gap/2;
+    svg.appendChild(svgEl('line', {x1:mx, x2:mx, y1:m.t, y2:m.t+innerH, stroke:'#b64b32', 'stroke-width':1.5, 'stroke-dasharray':'4 4'}));
+    svg.appendChild(svgEl('text', {x:mx+6, y:m.t+12, fill:'#b64b32', 'font-size':10, 'font-weight':700}, 'median ' + money(D.stats.median_price)));
+    svg.appendChild(svgEl('text', {x:m.l, y:H-5, fill:'#8a8477', 'font-size':10}, 'price per menu row'));
+    box.appendChild(svg);
+  }
+
+  function scatter(){
+    const box = $('scatter');
+    const W = 640, H = 300, m = {t:18, r:18, b:44, l:44};
+    const innerW = W-m.l-m.r, innerH = H-m.t-m.b;
+    const svg = svgEl('svg', {viewBox:`0 0 ${W} ${H}`, role:'img'});
+    for (let i=0;i<=4;i++){
+      const y = m.t + innerH - innerH*i/4;
+      svg.appendChild(svgEl('line', {x1:m.l, x2:W-m.r, y1:y, y2:y, stroke:'#e9e2d5'}));
+      svg.appendChild(svgEl('text', {x:m.l-8, y:y+4, 'text-anchor':'end', fill:'#8a8477', 'font-size':10}, (i*1.25).toFixed(1)));
+    }
+    const maxD = 2.5;
+    const colors = {'Just Eat':'#2a7a72','Uber Eats':'#3d6f91','Deliveroo':'#b64b32'};
+    D.scatter.forEach(p => {
+      const x = m.l + (p.distance/maxD)*innerW;
+      const y = m.t + innerH - (Number(p.rating)/5)*innerH;
+      const c = svgEl('circle', {cx:x, cy:y, r:5.5, fill:colors[p.platform] || '#777', opacity:.82, stroke:'#fffdf8', 'stroke-width':1.2});
+      c.appendChild(svgEl('title', {}, `${p.name} · ${p.platform} · ${p.distance} km · ${p.rating}★`));
+      svg.appendChild(c);
+    });
+    svg.appendChild(svgEl('text', {x:W-m.r, y:H-8, 'text-anchor':'end', fill:'#8a8477', 'font-size':10}, 'km from coffee shop'));
+    svg.appendChild(svgEl('text', {x:m.l, y:H-8, fill:'#8a8477', 'font-size':10}, '0'));
+    svg.appendChild(svgEl('text', {x:m.l+innerW/2, y:H-8, 'text-anchor':'middle', fill:'#8a8477', 'font-size':10}, '1.25'));
+    svg.appendChild(svgEl('text', {x:W-m.r, y:H-8, 'text-anchor':'end', fill:'#8a8477', 'font-size':10}, '2.5'));
+    box.appendChild(svg);
+  }
+
+  function map(){
+    const box = $('map');
+    const W = 640, H = 340, pad = 30;
+    const b = D.bounds;
+    const innerW = W-pad*2, innerH = H-pad*2;
+    const x = lng => pad + (lng-b.min_lng)/(b.max_lng-b.min_lng)*innerW;
+    const y = lat => pad + (b.max_lat-lat)/(b.max_lat-b.min_lat)*innerH;
+    const svg = svgEl('svg', {viewBox:`0 0 ${W} ${H}`, role:'img'});
+    // subtle grid
+    for (let i=1;i<5;i++){
+      svg.appendChild(svgEl('line', {x1:pad+innerW*i/5, x2:pad+innerW*i/5, y1:pad, y2:H-pad, stroke:'#f0e9dc'}));
+      svg.appendChild(svgEl('line', {x1:pad, x2:W-pad, y1:pad+innerH*i/5, y2:pad+innerH*i/5, stroke:'#f0e9dc'}));
+    }
+    // distance rings (approx; based on average km per degree)
+    const kmPerDegLat = 111.0;
+    const kmPerDegLng = 111.0 * Math.cos(D.entity.lat*Math.PI/180);
+    const cx = x(D.entity.lng), cy = y(D.entity.lat);
+    [0.5,1,2].forEach(km => {
+      const rx = (km/kmPerDegLng)/(b.max_lng-b.min_lng)*innerW;
+      const ry = (km/kmPerDegLat)/(b.max_lat-b.min_lat)*innerH;
+      svg.appendChild(svgEl('ellipse', {cx, cy, rx, ry, fill:'none', stroke:'#d8cfbf', 'stroke-dasharray':'3 4', 'stroke-width':1}));
+      svg.appendChild(svgEl('text', {x:cx+rx+3, y:cy-2, fill:'#a49a89', 'font-size':9}, km+' km'));
+    });
+    const colors = {'Just Eat':'#2a7a72','Uber Eats':'#3d6f91','Deliveroo':'#b64b32'};
+    D.map.forEach(p => {
+      const c = svgEl('circle', {cx:x(p.lng), cy:y(p.lat), r:5, fill:colors[p.platform]||'#777', opacity:.8, stroke:'#fffdf8', 'stroke-width':1});
+      c.appendChild(svgEl('title', {}, `${p.name} · ${p.platform} · ${p.distance} km`));
+      svg.appendChild(c);
+    });
+    // centre
+    svg.appendChild(svgEl('circle', {cx, cy, r:11, fill:'#b64b32', stroke:'#fffdf8', 'stroke-width':3}));
+    svg.appendChild(svgEl('text', {x:cx+15, y:cy+4, fill:'#b64b32', 'font-size':11, 'font-weight':700}, 'Barwaaqo Coffee'));
+    box.appendChild(svg);
+  }
+
+  function bars(id, items, color){
+    const box = $(id);
+    const max = Math.max(...items.map(x=>x.count),1);
+    box.innerHTML = items.map(x => `
+      <div class="bar-row">
+        <div class="lab" title="${esc(x.name)}">${esc(x.name)}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct(x.count,max)}%;background:${color}"></div></div>
+        <div class="n">${x.count}</div>
+      </div>`).join('');
+  }
+
+  function renderEntity(){
+    $('entity-body').innerHTML = D.entities.map((e,i) => `
+      <tr class="${i===0?'highlight':''}">
+        <td>${esc(e.name)}${i===0?'<div class="tag">this dashboard</div>':''}</td>
+        <td>${esc(e.address)}</td>
+        <td>${esc(e.note)}<div class="small">${esc(e.coverage)}</div></td>
+      </tr>`).join('');
+  }
+
+  function renderTable(){
+    const q = $('search').value.trim().toLowerCase();
+    const pf = $('platform-filter').value;
+    const rows = D.table.filter(r =>
+      (!pf || r.platform===pf) &&
+      (!q || (r.name+' '+r.postcode+' '+r.address).toLowerCase().includes(q))
+    );
+    $('table-count').textContent = `${rows.length} of ${D.table.length} nearby café listings shown · sorted by distance`;
+    $('comp-body').innerHTML = rows.map(r => `
+      <tr>
+        <td class="name">${esc(r.name)}<div class="small">${esc(r.postcode)}${r.address?' · '+esc(r.address):''}</div></td>
+        <td><span class="pill ${r.platform==='Just Eat'?'je':r.platform==='Uber Eats'?'ue':'dr'}">${esc(r.platform)}</span></td>
+        <td>${r.distance.toFixed(2)} km</td>
+        <td>${r.rating && Number(r.rating)>0 ? Number(r.rating).toFixed(1)+'★' : '—'}</td>
+        <td>${r.menu_rows}</td>
+        <td>${money(r.median)}</td>
+        <td>${r.minimum!==null?money(r.minimum)+'–'+money(r.maximum):'—'}</td>
+        <td title="${esc(r.deals)}">${esc(r.deals ? (r.deals.length>52 ? r.deals.slice(0,52)+'…' : r.deals) : '—')}</td>
+        <td>${r.url?`<a class="link" href="${esc(r.url)}" target="_blank" rel="noopener">Open</a>`:''}</td>
+      </tr>`).join('');
+  }
+
+  histogram(); scatter(); map();
+  bars('platform-bars', [
+    {name:'Uber Eats', count:D.stats.platforms['Uber Eats']||0},
+    {name:'Just Eat', count:D.stats.platforms['Just Eat']||0},
+    {name:'Deliveroo', count:D.stats.platforms['Deliveroo']||0},
+  ], '#3d6f91');
+  bars('cat-bars', D.categories.map(c=>({name:c.name,count:c.count})), '#2a7a72');
+  renderEntity(); renderTable();
+  $('search').addEventListener('input', renderTable);
+  $('platform-filter').addEventListener('change', renderTable);
+})();
+</script>
+</body>
+</html>

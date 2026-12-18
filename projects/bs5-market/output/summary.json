@@ -1,0 +1,27 @@
+{
+ "generated_at": "2026-12-10T22:21:53+00:00",
+ "venues_total": 1206,
+ "menu_rows_total": 494906,
+ "by_platform": {
+  "Uber Eats": 396,
+  "Just Eat": 552,
+  "Deliveroo": 258
+ },
+ "by_platform_type": {
+  "Deliveroo / cafe/dessert": 7,
+  "Deliveroo / grocery/shop": 2,
+  "Deliveroo / restaurant": 249,
+  "Just Eat / cafe/dessert": 93,
+  "Just Eat / grocery/shop": 76,
+  "Just Eat / restaurant": 383,
+  "Uber Eats / cafe/dessert": 100,
+  "Uber Eats / grocery/shop": 40,
+  "Uber Eats / restaurant": 256
+ },
+ "postcode_bs5_venues": 168,
+ "with_website": 154,
+ "with_delivery_fee": 711,
+ "with_min_order": 309,
+ "with_deals": 736,
+ "with_phone": 1097
+}
