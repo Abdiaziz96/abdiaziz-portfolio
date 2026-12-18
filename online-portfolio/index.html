@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdirahman Abdiaziz — Solutions Engineer</title>
+<meta name="description" content="Solutions engineer in Bristol. I scope requirements, design solutions, document them properly, and build the thing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --ink:#0E1418; --ink-2:#2A3540; --muted:#697A86; --faint:#9AA8B3;
+    --paper:#FBFAF7; --card:#FFFFFF; --line:#E3E0D8; --line-2:#CFCABE;
+    --accent:#C2410C; --accent-soft:#FDF1EA;
+    --sans:"Archivo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+    --max:1120px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(251,250,247,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:24px}
+  .brand{font-weight:800;letter-spacing:-.03em;font-size:15px}
+  .brand span{color:var(--muted);font-weight:500}
+  .nav ul{display:none;gap:30px;list-style:none;margin:0;padding:0}
+  .nav a{font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .15s}
+  .nav a:hover{color:var(--ink)}
+  @media(min-width:720px){.nav ul{display:flex}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:78px 0 62px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:500}
+  h1{margin:16px 0 0;font-size:clamp(2.5rem,7vw,4.6rem);line-height:.98;letter-spacing:-.045em;font-weight:900}
+  .hero p.lede{margin:22px 0 0;max-width:62ch;font-size:clamp(1.02rem,1.7vw,1.22rem);line-height:1.55;color:var(--ink-2)}
+  .hero p.lede strong{font-weight:700}
+  .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:11px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;border:1.5px solid transparent;transition:transform .12s,background .15s,border-color .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-solid{background:var(--ink);color:#fff}
+  .btn-line{border-color:var(--line-2);color:var(--ink)}
+  .btn-line:hover{border-color:var(--ink)}
+
+  .stats{margin-top:40px;display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:var(--card);padding:20px 18px}
+  .stat b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .stat span{display:block;margin-top:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- sections ---------- */
+  section{padding:74px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}
+  .sec-head h2{margin:0;font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.035em;font-weight:800}
+  .sec-head .num{font-family:var(--mono);font-size:11.5px;color:var(--accent);font-weight:500}
+  .sec-head .rule{flex:1;height:1px;background:var(--line-2)}
+
+  .about p{margin:0 0 17px;max-width:74ch;font-size:16.5px;line-height:1.63;color:var(--ink-2)}
+  .about p:last-child{margin-bottom:0}
+
+  /* ---------- skills ---------- */
+  .skills{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;grid-template-columns:1fr}
+  @media(min-width:700px){.skills{grid-template-columns:1fr 1fr}}
+  .skill{background:var(--card);padding:22px 22px}
+  .skill h3{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .skill p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+
+  /* ---------- projects ---------- */
+  .grid{display:grid;gap:20px}
+  @media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s,box-shadow .2s}
+  .card:hover{border-color:var(--line-2);transform:translateY(-2px);box-shadow:0 12px 30px -18px rgba(14,20,24,.28)}
+  .card .top{padding:22px 22px 0}
+  .card .kind{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+  .card h3{margin:9px 0 0;font-size:19px;letter-spacing:-.025em;font-weight:800;line-height:1.22}
+  .card .body{padding:13px 22px 0;flex:1}
+  .card p{margin:0 0 12px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+  .card .proves{margin:0;padding:12px 0 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);line-height:1.55}
+  .card .proves b{color:var(--ink);font-weight:700}
+  .card .stack{padding:16px 22px 20px;display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3.5px 9px}
+
+  /* ---------- repos ---------- */
+  .repos{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;grid-template-columns:1fr}
+  @media(min-width:700px){.repos{grid-template-columns:1fr 1fr}}
+  .repo{background:var(--card);padding:18px 20px;text-decoration:none;display:flex;align-items:center;gap:14px;transition:background .15s}
+  .repo:hover{background:var(--accent-soft)}
+  .repo .name{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--ink);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .repo .lang{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .repo .arrow{color:var(--faint);font-size:15px}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--ink);color:#fff;border-bottom:none}
+  .contact .sec-head h2,.contact .sec-head .num{color:#fff}
+  .contact .sec-head .num{color:#FF8A5B}
+  .contact .sec-head .rule{background:rgba(255,255,255,.22)}
+  .contact p{margin:0 0 26px;max-width:60ch;color:rgba(255,255,255,.74);font-size:16.5px;line-height:1.6}
+  .links{display:flex;flex-wrap:wrap;gap:11px}
+  .contact .btn-line{border-color:rgba(255,255,255,.3);color:#fff}
+  .contact .btn-line:hover{border-color:#fff}
+  .contact .btn-solid{background:#fff;color:var(--ink)}
+
+  footer{padding:26px 0;font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.04em}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="brand">Abdirahman Abdiaziz <span>/ Solutions Engineer</span></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#repos">GitHub</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Bristol, United Kingdom &middot; Remote</p>
+    <h1>I scope it, design it,<br>document it, and build it.</h1>
+    <p class="lede">
+      Solutions engineer working between the commercial question and the technical answer.
+      I take a messy requirement, work out what is actually being asked, design something that
+      fits, write it down so everybody agrees on it, and then build it.
+      <strong>Nine systems below, every one of them documented as well as built.</strong>
+    </p>
+    <div class="cta">
+      <a class="btn btn-solid" href="#work">See the work</a>
+      <a class="btn btn-line" href="mailto:abdiaziz141024@gmail.com">Get in touch</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>9</b><span>Systems designed</span></div>
+      <div class="stat"><b>7</b><span>Public repositories</span></div>
+      <div class="stat"><b>4</b><span>Applications shipped</span></div>
+      <div class="stat"><b>3</b><span>Client deliveries</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">01</span><h2>About</h2><span class="rule"></span></div>
+    <p>
+      I work at the join between the people with the problem and the people who build the fix.
+      Most of my career has been spent in that gap: at Confused.com translating product and customer
+      requirements into specifications a build team could deliver against; at CeRID in Nairobi sitting
+      with the teams who owned the data until it was reportable; at Tech&amp;City, the consultancy I
+      co-founded, assessing how organisations actually used their systems and writing up where the
+      process was failing.
+    </p>
+    <p>
+      What I bring to a solutions role is that I do not stop at the scoping document. I have designed
+      and built the systems myself &mdash; architecture, data model, forms, offline behaviour,
+      reporting layer &mdash; so when I scope a solution I know which parts are cheap, which parts are
+      hard, and which requests sound simple and are not.
+    </p>
+    <p>
+      I document properly. Every system below has an architecture document, and the larger ones have a
+      risk model and a roadmap written alongside the code. A solution nobody can read is a solution
+      that gets rebuilt by the next person who arrives.
+    </p>
+    <p>
+      I build with AI assistance as a deliberate working method, and I can explain every query and
+      design decision in every project on this page.
+    </p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>Skills</h2><span class="rule"></span></div>
+    <div class="skills">
+      <div class="skill"><h3>Solution scoping</h3><p>Requirements gathering &middot; translating a business question into a specification &middot; feasibility calls on custom requests &middot; writing the use case, the design and the onboarding plan</p></div>
+      <div class="skill"><h3>Technical documentation</h3><p>Architecture documents &middot; risk models with defined weights and thresholds &middot; roadmaps &middot; system workflows &middot; plain-language assessments for non-technical readers</p></div>
+      <div class="skill"><h3>Build and delivery</h3><p>TypeScript &middot; React &middot; Next.js &middot; Node &middot; Tailwind &middot; SQL Server and T-SQL &middot; SSIS &middot; Python &middot; REST APIs &middot; offline-first PWAs</p></div>
+      <div class="skill"><h3>Data and reporting</h3><p>Tableau &middot; Excel and Google Sheets &middot; KPI and dashboard design &middot; data quality and validation &middot; Power BI and DAX (PL-300 in progress)</p></div>
+      <div class="skill"><h3>AI and tooling</h3><p>Built and run an agentic AI environment: multi-provider model routing, MCP tool servers, cost controls. AI applied to real delivery work, not as a demonstration.</p></div>
+      <div class="skill"><h3>Stakeholders</h3><p>Presenting to technical and non-technical audiences &middot; running discovery with operational teams &middot; managing a requirement through to sign-off &middot; demos and training content</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">03</span><h2>Work</h2><span class="rule"></span></div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="top">
+          <p class="kind">Product &middot; Multi-role system</p>
+          <h3>Gatehouse — site access and vehicle movements</h3>
+        </div>
+        <div class="body">
+          <p>
+            A phone-first system that records who comes onto an industrial distribution site and what
+            vehicle they move, replacing the paper brief and debrief at the transport desk. Seven role
+            flows: visitor sign-in and collection, driver brief and debrief, warehouse handover, a safety
+            acknowledgement and an office records view. Writes a single Excel workbook, one row per
+            movement, with a risk score attached.
+          </p>
+          <p>
+            The risk model is not a flag. It is a weighted assessment &mdash; driver basis, route
+            familiarity over 90 days, running height against signed bridge restrictions, prior incidents
+            and delay &mdash; with every weight and threshold documented so the office can argue with it.
+          </p>
+          <p class="proves"><b>Solutions engineering:</b> requirements taken from real operational users, a documented design, an offline-first constraint designed for the environment rather than the demo, and a full architecture document written alongside the build.</p>
+        </div>
+        <div class="stack"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span><span class="tag">Service Worker</span><span class="tag">Excel export</span></div>
+      </article>
+
+      <article class="card">
+        <div class="top">
+          <p class="kind">Product &middot; Live data capture</p>
+          <h3>ReadAlong — live lesson comprehension</h3>
+        </div>
+        <div class="body">
+          <p>
+            Students mark where they lose the thread during a lesson and the teacher sees it while the
+            lesson is still running, rather than in a survey a week later. Separate teacher and student
+            views, a document canvas, confusion detail, and an installable offline-first build so a
+            dropped connection does not stop it working.
+          </p>
+          <p>
+            At its core it is a capture-design problem: what is the smallest signal a student will
+            actually give you in the moment, and what does it mean when thirty arrive at once.
+          </p>
+          <p class="proves"><b>Solutions engineering:</b> designing the data model before the interface, and choosing an offline-first architecture because the deployment environment demanded it.</p>
+        </div>
+        <div class="stack"><span class="tag">Vite</span><span class="tag">React</span><span class="tag">PWA</span><span class="tag">Gemini API</span><span class="tag">Express</span></div>
+      </article>
+
+      <article class="card">
+        <div class="top">
+          <p class="kind">Data &middot; End-to-end pipeline</p>
+          <h3>Lung histopathology triage</h3>
+        </div>
+        <div class="body">
+          <p>
+            A full path from raw sample data to a reviewable decision: dataset pipeline, triage model,
+            backend API and a dashboard built for a reviewer who is not a data scientist. Front end in
+            TypeScript, everything behind it in Python.
+          </p>
+          <p>
+            Built to prove the whole chain rather than the model &mdash; ingestion, validation, sampling,
+            inference, storage and presentation, each with its own module.
+          </p>
+          <p class="proves"><b>Solutions engineering:</b> the same shape as any reporting integration &mdash; raw data in, validated output out, presented to someone whose job is to make a decision from it.</p>
+        </div>
+        <div class="stack"><span class="tag">Python</span><span class="tag">API</span><span class="tag">Dashboard</span><span class="tag">TypeScript</span></div>
+      </article>
+
+      <article class="card">
+        <div class="top">
+          <p class="kind">Tooling &middot; Internal platform</p>
+          <h3>Agentic AI environment</h3>
+        </div>
+        <div class="body">
+          <p>
+            A locally-configured agentic AI environment rather than a subscription. Four models routed
+            through OpenRouter, each declared with its real context window and output limit. Two MCP tool
+            servers wired in over stdio. A shell guard plugin written in JavaScript that blocks
+            destructive commands before they execute. A system-prompt patch layer that injects a design
+            rulebook into every session.
+          </p>
+          <p>
+            Routing is a decision made task by task &mdash; cheapest capable model for routine work, a
+            coder model for code, a long-context model for large documents &mdash; with cost controls so
+            running four providers stays affordable.
+          </p>
+          <p class="proves"><b>Solutions engineering:</b> tool evaluation, architecture, integration debugging and cost governance &mdash; the same judgement calls as a customer integration, at a smaller scale.</p>
+        </div>
+        <div class="stack"><span class="tag">OpenRouter</span><span class="tag">MCP</span><span class="tag">Node</span><span class="tag">Plugin authoring</span></div>
+      </article>
+
+      <article class="card">
+        <div class="top">
+          <p class="kind">Platform &middot; Learning system</p>
+          <h3>Harness learning workspace</h3>
+        </div>
+        <div class="body">
+          <p>
+            A workspace where the agent itself accumulates knowledge. Every lesson is distilled into two
+            durable artefacts: a detailed note in an Obsidian vault, and &mdash; where the lesson is
+            repeatable &mdash; a packaged, invocable skill. Two exist so far: an atomic commit workflow
+            and a learn-then-upgrade pattern.
+          </p>
+          <p class="proves"><b>Solutions engineering:</b> turning repeatable delivery work into tooling, so the next person does not solve it again.</p>
+        </div>
+        <div class="stack"><span class="tag">Markdown</span><span class="tag">Obsidian</span><span class="tag">Skills</span></div>
+      </article>
+
+      <article class="card">
+        <div class="top">
+          <p class="kind">Client delivery &middot; Web</p>
+          <h3>Reece Plumbing — client site</h3>
+        </div>
+        <div class="body">
+          <p>
+            A delivered website for a plumbing business. Taken from brief to launch, then handed over with
+            the client able to update it themselves without coming back to me for changes.
+          </p>
+          <p class="proves"><b>Solutions engineering:</b> scoping a small commercial brief, agreeing the boundary of the work, and delivering handover rather than a dependency.</p>
+        </div>
+        <div class="stack"><span class="tag">TypeScript</span><span class="tag">Responsive</span><span class="tag">Handover</span></div>
+      </article>
+
+      <article class="card">
+        <div class="top">
+          <p class="kind">Client delivery &middot; Web</p>
+          <h3>MM Kebab — client site</h3>
+        </div>
+        <div class="body">
+          <p>
+            A second delivered client site, for a takeaway. Same pattern: brief, build, launch, and a
+            client who can run it afterwards without support.
+          </p>
+          <p class="proves"><b>Solutions engineering:</b> repeatable delivery &mdash; the second one was faster than the first, because the process was written down.</p>
+        </div>
+        <div class="stack"><span class="tag">TypeScript</span><span class="tag">Responsive</span><span class="tag">Handover</span></div>
+      </article>
+
+      <article class="card">
+        <div class="top">
+          <p class="kind">AI tooling &middot; Applied</p>
+          <h3>Interview assistant</h3>
+        </div>
+        <div class="body">
+          <p>
+            An AI-assisted interview tool. First time I wired a model into something I actually used
+            rather than something I was testing, and the point where the AI work stopped being curiosity
+            and became a delivery method.
+          </p>
+          <p class="proves"><b>Solutions engineering:</b> getting a model into a real workflow, which is where most AI conversations fail and most integrations succeed.</p>
+        </div>
+        <div class="stack"><span class="tag">JavaScript</span><span class="tag">LLM API</span></div>
+      </article>
+
+      <article class="card">
+        <div class="top">
+          <p class="kind">System &middot; Documentation-first</p>
+          <h3>The Career workspace</h3>
+        </div>
+        <div class="body">
+          <p>
+            The system this page came out of. A claims register holding every fact about my history with
+            its source and verification status, a reconciled timeline, CV variants generated from HTML to
+            print-perfect PDF, and a deterministic check that runs on every document before it goes out
+            &mdash; testing structure, contrast, accessibility and weight, and failing the build if any of
+            it regresses.
+          </p>
+          <p class="proves"><b>Solutions engineering:</b> an automated pre-ship gate instead of a manual review. Same principle as a solution acceptance checklist, applied to my own output.</p>
+        </div>
+        <div class="stack"><span class="tag">Python</span><span class="tag">Playwright</span><span class="tag">HTML/CSS</span><span class="tag">Markdown</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="repos">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">04</span><h2>GitHub</h2><span class="rule"></span></div>
+    <div class="repos">
+      <a class="repo" href="https://github.com/Abdiaziz96/DHLForms" target="_blank" rel="noopener"><span class="name">Abdiaziz96/DHLForms</span><span class="lang">TypeScript</span><span class="arrow">&rarr;</span></a>
+      <a class="repo" href="https://github.com/Abdiaziz96/LungCancer" target="_blank" rel="noopener"><span class="name">Abdiaziz96/LungCancer</span><span class="lang">TypeScript</span><span class="arrow">&rarr;</span></a>
+      <a class="repo" href="https://github.com/Abdiaziz96/ReadAlong" target="_blank" rel="noopener"><span class="name">Abdiaziz96/ReadAlong</span><span class="lang">TypeScript</span><span class="arrow">&rarr;</span></a>
+      <a class="repo" href="https://github.com/Abdiaziz96/Reece-plumbing" target="_blank" rel="noopener"><span class="name">Abdiaziz96/Reece-plumbing</span><span class="lang">TypeScript</span><span class="arrow">&rarr;</span></a>
+      <a class="repo" href="https://github.com/Abdiaziz96/MM-Kebab" target="_blank" rel="noopener"><span class="name">Abdiaziz96/MM-Kebab</span><span class="lang">TypeScript</span><span class="arrow">&rarr;</span></a>
+      <a class="repo" href="https://github.com/Abdiaziz96/interview-assisstant" target="_blank" rel="noopener"><span class="name">Abdiaziz96/interview-assisstant</span><span class="lang">JavaScript</span><span class="arrow">&rarr;</span></a>
+      <a class="repo" href="https://github.com/Abdiaziz96/RealtimeAI" target="_blank" rel="noopener"><span class="name">Abdiaziz96/RealtimeAI</span><span class="lang">JavaScript</span><span class="arrow">&rarr;</span></a>
+      <a class="repo" href="https://github.com/Abdiaziz96" target="_blank" rel="noopener"><span class="name">All repositories &rarr; github.com/Abdiaziz96</span><span class="lang">7 public</span><span class="arrow">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">05</span><h2>Contact</h2><span class="rule"></span></div>
+    <p>
+      I am looking for a solutions engineering role where scoping, documentation and building are all
+      part of the same job. Bristol based, remote first, and happy to travel.
+    </p>
+    <div class="links">
+      <a class="btn btn-solid" href="mailto:abdiaziz141024@gmail.com">abdiaziz141024@gmail.com</a>
+      <a class="btn btn-line" href="tel:+447576749072">+44 7576 749072</a>
+      <a class="btn btn-line" href="https://github.com/Abdiaziz96" target="_blank" rel="noopener">github.com/Abdiaziz96</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Abdirahman Abdiaziz &middot; Bristol, United Kingdom &middot; Built with AI assistance &mdash; I can explain every query and decision.</div>
+</footer>
+
+</body>
+</html>

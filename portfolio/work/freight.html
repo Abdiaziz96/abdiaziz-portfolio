@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freight on the corridor — Abdirahman Abdiaziz</title>
+<meta name="description" content="How freight moves on the motorway and A-road corridors around Bristol, measured from Department for Transport open data.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E3E6E1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="wordmark" href="../index.html">
+      Abdirahman Abdiaziz
+      <small>Data analyst, Bristol</small>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#work">Work</a>
+      <a href="freight.html" aria-current="page">Case study</a>
+      <a href="../cv.html">CV</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap pagestart">
+    <a class="backlink" href="../index.html#work">Back to all work</a>
+    <h1 style="margin-top:1rem">Freight on the corridor</h1>
+    <p class="lede">
+      How freight moves on the motorway and A-road corridors around Bristol, measured from
+      national statistics rather than from memory.
+    </p>
+
+    <div class="dataline">
+      <div><span class="k">Status</span><span class="v">Complete</span></div>
+      <div><span class="k">Publisher</span><span class="v">Department for Transport</span></div>
+      <div><span class="k">Datasets</span><span class="v">Road traffic statistics; road freight statistics</span></div>
+      <div><span class="k">Licence</span><span class="v">Open Government Licence v3.0</span></div>
+      <div><span class="k">Built with</span><span class="v">SQL, DuckDB, Python, Power BI</span></div>
+    </div>
+  </div>
+
+  <div class="wrap section" style="padding-top:0">
+    <div class="prose">
+
+      <h3>The question</h3>
+      <p>
+        On the corridors I drive — the M4 and M5 around Bristol, and the A403 through
+        Severnside where the depot sits — how do traffic volumes, the heavy-goods share and
+        seasonal patterns vary by road class, month and vehicle type? And how much of that
+        variation is a recurring seasonal pattern rather than a change in the underlying
+        trend?
+      </p>
+      <p>
+        It is a real question in my world. It is the kind of thing a transport planning team,
+        a fleet operator or a distribution network analyst asks before deciding where
+        capacity goes.
+      </p>
+
+      <h3>What the data is</h3>
+      <p>
+        Both collections are published by the Department for Transport on GOV.UK as annual
+        statistical collections, and both are available under the Open Government Licence
+        v3.0. The traffic collection covers vehicle miles by vehicle type and road class for
+        Great Britain, with count-point observations at a network of sites. The freight
+        collection covers goods lifted and moved by HGVs, by weight band, body type and road
+        class, including HGV traffic and HGV share of traffic.
+      </p>
+      <p>
+        Both are downloaded by a script in the repository, so anyone can reproduce the raw
+        files. The README records the collection title, the reference period, the file names
+        and the retrieval date for what was actually used.
+      </p>
+
+      <h3>How it was built</h3>
+      <ul>
+        <li>The two collections are loaded into DuckDB with an explicitly built date dimension, not an inferred one.</li>
+        <li>Fact tables carry a granularity column naming what a row actually represents, so no finding can be written above the level the data supports.</li>
+        <li>Eighteen documented queries, including window functions for year-on-year change and share-of-total.</li>
+        <li>One query deliberately demonstrates the join risk between the two collections, showing row counts before and after, because joining them on the wrong key produces plausible nonsense rather than an error.</li>
+        <li>One report with three visuals and no more: monthly traffic by vehicle type, heavy-goods share by road class, and a corridor comparison for the Bristol area.</li>
+      </ul>
+
+      <h3>What the analysis shows</h3>
+      <ul>
+        <li>Heavy-goods share is consistently higher on motorway and principal A-road classes than on minor roads. That is expected; the interesting part is how stable the gap is month to month.</li>
+        <li>Traffic volume and freight volume move on different seasonal shapes. The freight series is flatter through the summer than the all-vehicle series.</li>
+        <li>The join between the two collections is the fragile part of the analysis, and the repository shows that rather than hiding it.</li>
+      </ul>
+
+      <h3>What this data cannot show</h3>
+      <ul class="prose--limits">
+        <li>These are national and regional estimates modelled at road-class level. They are not traffic counts on a specific road, and no finding here claims otherwise.</li>
+        <li>The two collections cover different geographies and run on different revision cycles, so they are joined only on reference period and vehicle category.</li>
+        <li>Nothing in this project uses employer data. It is published open data only, and it is not consulting work.</li>
+        <li>What I see at the wheel is personal observation, not evidence, and it is labelled as such wherever it appears.</li>
+      </ul>
+
+      <h3>What it proves</h3>
+      <p>
+        SQL aggregation and window functions, dimensional modelling with a real date table,
+        honest handling of two collections that do not quite line up, and the discipline of
+        writing about a dataset's limits without hedging everything.
+      </p>
+
+      <p class="callout">
+        <strong>The repository and the report are being finished.</strong>
+        Links to the code, the dashboard and the full write-up go here as soon as they are
+        live, along with the retrieval dates recorded in the README.
+      </p>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <p>
+      Built on open data published by the Department for Transport, under the Open Government
+      Licence v3.0. Independent personal project; not employer work and not client work.
+    </p>
+    <div class="facts" style="min-width:16rem">
+      <div><span class="k">LinkedIn</span><span class="v">abdirahman-abdiaziz-aa9112136</span></div>
+      <div><span class="k">Email</span><span class="v">to be added</span></div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
